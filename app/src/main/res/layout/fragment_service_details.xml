@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ac_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/detailTitle" style="@style/TextAppearance.AutoCare.Section" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/detailText" style="@style/TextAppearance.AutoCare.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+        <TextView android:id="@+id/detailParts" style="@style/TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        <LinearLayout android:id="@+id/photoList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" />
+        <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Tonal" android:id="@+id/editService" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/vehicle_edit_action" />
+        <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Neutral" android:id="@+id/deleteService" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ac_error" android:text="@string/detail_delete_record" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

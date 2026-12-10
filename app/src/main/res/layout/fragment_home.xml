@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ac_background"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_horizontal_margin"
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/screen_horizontal_margin"
+        android:paddingBottom="24dp">
+
+        <TextView
+            style="@style/TextAppearance.AutoCare.Section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/home_greeting" />
+
+        <include
+            android:id="@+id/vehicle_empty_state"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
+        <include
+            android:id="@+id/vehicle_card"
+            layout="@layout/view_vehicle_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/home_next_service"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ac_card"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ac_divider"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_card">
+
+                <TextView
+                    style="@style/TextAppearance.AutoCare.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_service"
+                    android:drawablePadding="@dimen/space_small"
+                    android:drawableTint="@color/ac_primary"
+                    android:gravity="center_vertical"
+                    android:text="@string/service_next_title" />
+
+                <TextView
+                    android:id="@+id/home_next_service_status"
+                    style="@style/TextAppearance.AutoCare.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/home_next_service_loading" />
+
+                <include
+                    android:id="@+id/home_next_service_first"
+                    layout="@layout/item_home_maintenance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/home_next_service_divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:background="@color/ac_divider"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/home_next_service_second"
+                    layout="@layout/item_home_maintenance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/home_next_service_action"
+                    style="@style/TextAppearance.AutoCare.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/home_next_service_open"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/home_document"
+            style="@style/Widget.AutoCare.ScreenAction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="start|center_vertical"
+            android:textAlignment="viewStart"
+            android:text="@string/home_no_deadline"
+            app:icon="@drawable/ic_document" />
+
+        <LinearLayout
+            android:id="@+id/home_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical">
+            <TextView
+                style="@style/TextAppearance.AutoCare.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_quick_actions_title" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/home_add_fuel"
+                    style="@style/Widget.AutoCare.ScreenAction.Tile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/home_add_fuel"
+                    app:icon="@drawable/ic_fuel" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/home_add_expense"
+                    style="@style/Widget.AutoCare.ScreenAction.Tile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/expense_add"
+                    app:icon="@drawable/ic_currency" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/home_add_service"
+                    style="@style/Widget.AutoCare.ScreenAction.Tile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/home_add_service"
+                    app:icon="@drawable/ic_service" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/home_update_mileage"
+                    style="@style/Widget.AutoCare.ScreenAction.Tile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/home_update_mileage"
+                    app:icon="@drawable/ic_car" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/home_finances"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/ac_card"
+            app:strokeColor="@color/ac_divider">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="@dimen/space_card">
+                <TextView style="@style/TextAppearance.AutoCare.CardTitle"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/metric_month_spend" />
+                <TextView android:id="@+id/home_month_spend" style="@style/TextAppearance.AutoCare.Body"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/home_fuel_count" style="@style/TextAppearance.AutoCare.Supporting"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/home_expense_history"
+                    style="@style/Widget.AutoCare.ScreenAction"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/expense_history" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView
+            style="@style/TextAppearance.AutoCare.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/recent_activity" />
+
+        <include
+            android:id="@+id/activity_empty_state"
+            layout="@layout/view_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/home_activity_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/ac_card"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/ac_divider">
+            <LinearLayout
+                android:id="@+id/home_activity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/home_operation_divider"
+                android:dividerPadding="16dp"
+                android:showDividers="middle"
+                android:orientation="vertical" />
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

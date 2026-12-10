@@ -1,0 +1,52 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.AutoCare" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="materialButtonStyle">@style/Widget.AutoCare.FilledButton</item>
+        <item name="colorPrimary">@color/ac_primary</item>
+        <item name="colorOnPrimary">@color/ac_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ac_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ac_on_primary_container</item>
+        <item name="colorSecondary">@color/ac_success</item>
+        <item name="colorSecondaryContainer">@color/ac_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ac_on_primary_container</item>
+        <item name="colorError">@color/ac_error</item>
+        <item name="colorSurface">@color/ac_surface</item>
+        <item name="colorOnSurface">@color/ac_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ac_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ac_text_secondary</item>
+        <item name="colorOutline">@color/ac_divider</item>
+        <item name="android:colorBackground">@color/ac_background</item>
+        <item name="android:statusBarColor">@color/ac_background</item>
+        <item name="android:navigationBarColor">@color/ac_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.AutoCare" parent="Base.Theme.AutoCare" />
+
+    <style name="TextAppearance.AutoCare.Display" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ac_text_primary</item>
+    </style>
+    <style name="TextAppearance.AutoCare.Section" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ac_text_primary</item>
+    </style>
+    <style name="TextAppearance.AutoCare.CardTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ac_text_primary</item>
+    </style>
+    <style name="TextAppearance.AutoCare.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ac_text_primary</item>
+    </style>
+    <style name="TextAppearance.AutoCare.Supporting" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ac_text_secondary</item>
+    </style>
+    <style name="TextAppearance.AutoCare.Navigation" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">10sp</item>
+    </style>
+</resources>

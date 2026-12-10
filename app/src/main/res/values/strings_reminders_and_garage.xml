@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders_service_due">Наступил срок обслуживания</string>
+    <string name="reminders_service_soon">Скоро обслуживание</string>
+    <string name="reminders_service_channel">Напоминания об обслуживании</string>
+    <string name="reminders_documents_channel">Сроки документов</string>
+    <string name="reminders_doc_today">Срок действия заканчивается сегодня</string>
+    <string name="reminders_doc_expired">Срок действия истёк %1$d дн. назад</string>
+    <string name="reminders_doc_soon">Срок действия заканчивается через %1$d дн.</string>
+    <string name="reminders_plan">Запланировать ТО</string>
+    <string name="reminders_reschedule">Перенести срок</string>
+    <string name="reminders_pick_date">Выбрать дату</string>
+    <string name="reminders_clear_date">Убрать дату</string>
+    <string name="reminders_target_mileage">Пробег для ТО, км</string>
+    <string name="reminders_description">Пояснение (необязательно)</string>
+    <string name="reminders_missing_deadline">Укажите дату или целевой пробег</string>
+    <string name="reminders_invalid_mileage">Введите целевой пробег в километрах</string>
+    <string name="reminders_save_error">Не удалось сохранить напоминание</string>
+    <string name="service_sort_mileage">По пробегу (по убыванию)</string>
+    <string name="document_manual_entry">Добавить без вложения</string>
+    <string name="document_remove_attachment">Удалить вложение</string>
+    <string name="document_remove_attachment_confirm">Удалить вложение и сохранить документ?</string>
+    <string name="settings_service_notifications">Уведомления о ТО</string>
+    <string name="settings_document_notifications">Уведомления о документах</string>
+    <string name="settings_notifications_blocked">Android блокирует часть или все уведомления AutoCare</string>
+    <string name="settings_system_notifications">Открыть настройки уведомлений Android</string>
+    <string name="settings_about">О приложении AutoCare</string>
+    <string name="settings_version">Версия %1$s</string>
+    <string name="vehicle_details_title">Карточка автомобиля</string>
+    <string name="vehicle_open_photo">Открыть фото автомобиля</string>
+    <string name="vehicle_remove_photo">Удалить фото автомобиля</string>
+    <string name="vehicle_remove_photo_confirm">Удалить фото и сохранить данные автомобиля?</string>
+    <string name="vehicle_edit_action">Редактировать</string>
+    <string name="vehicle_select_action">Выбрать автомобиль</string>
+</resources>

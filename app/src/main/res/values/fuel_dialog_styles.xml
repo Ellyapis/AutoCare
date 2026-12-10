@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.AutoCare.FuelMetricValue" parent="TextAppearance.AutoCare.Display">
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <style name="ThemeOverlay.AutoCare.FuelDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.AutoCare.Fuel</item>
+    </style>
+
+    <style name="ThemeOverlay.AutoCare.FuelEditor" parent="ThemeOverlay.AutoCare.FuelDialog">
+        <item name="colorOnPrimary">@color/black</item>
+    </style>
+
+    <style name="MaterialAlertDialog.AutoCare.Fuel" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">@color/ac_background</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.AutoCare.FuelDialog</item>
+    </style>
+
+    <style name="ShapeAppearance.AutoCare.FuelDialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/card_corner_radius</item>
+    </style>
+
+    <style name="Widget.AutoCare.FuelDialog.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+    </style>
+</resources>

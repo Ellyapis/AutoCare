@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
+    <item android:id="@+id/fuelFragment" android:icon="@drawable/ic_fuel" android:title="@string/nav_fuel" />
+    <item android:id="@+id/serviceFragment" android:icon="@drawable/ic_service" android:title="@string/nav_service" />
+    <item android:id="@+id/statsFragment" android:icon="@drawable/ic_stats" android:title="@string/nav_stats" />
+    <item android:id="@+id/garageFragment" android:icon="@drawable/ic_garage" android:title="@string/nav_garage" />
+</menu>

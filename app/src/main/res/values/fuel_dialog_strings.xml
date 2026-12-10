@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_edit_record">Редактировать заправку</string>
+    <string name="fuel_record_dialog_title">Заправка %1$s</string>
+    <string name="fuel_view_record">Посмотреть</string>
+    <string name="fuel_delete_title">Удалить заправку?</string>
+    <string name="fuel_delete_message">Запись будет удалена из истории.</string>
+    <string name="fuel_delete_error">Не удалось удалить запись</string>
+    <string name="fuel_editor_date">Дата (ДД.ММ.ГГГГ)</string>
+    <string name="fuel_editor_mileage">Пробег, км</string>
+    <string name="fuel_editor_volume">Объём, л</string>
+    <string name="fuel_editor_price">Цена за литр, ₽</string>
+    <string name="fuel_editor_type">Тип топлива</string>
+    <string name="fuel_editor_comment">Комментарий (необязательно)</string>
+</resources>

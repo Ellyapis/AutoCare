@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_form_add_title">Добавить обслуживание</string>
+    <string name="service_form_edit_title">Редактировать обслуживание</string>
+    <string name="service_form_completion_hint">Напоминание закроется после сохранения</string>
+    <string name="service_form_work">Работа</string>
+    <string name="service_form_work_name">Название работы</string>
+    <string name="service_form_date">Дата</string>
+    <string name="service_form_mileage">Пробег</string>
+    <string name="service_form_km">км</string>
+    <string name="service_form_rubles">₽</string>
+    <string name="service_form_cost">Итоговая стоимость</string>
+    <string name="service_form_cost_help">Необязательно. Если поле пустое, итог рассчитывается по работам и запчастям.</string>
+    <string name="service_form_saved_total">Будет сохранено %1$s</string>
+    <string name="service_form_calculated_total">Рассчитанный итог %1$s</string>
+    <string name="service_form_add_details">Добавить детали</string>
+    <string name="service_form_hide_details">Скрыть детали</string>
+    <string name="service_form_labor">Стоимость работ</string>
+    <string name="service_form_parts">Запчасти и материалы</string>
+    <string name="service_form_add_part">Добавить деталь</string>
+    <string name="service_form_edit_part">Изменить деталь</string>
+    <string name="service_form_part_name">Название детали</string>
+    <string name="service_form_part_quantity">Количество</string>
+    <string name="service_form_part_price">Цена за единицу, ₽</string>
+    <string name="service_form_part_line">%1$s · %2$d × %3$s = %4$s</string>
+    <string name="service_form_parts_total">Запчасти %1$s</string>
+    <string name="service_form_add_photos">Добавить фотографии</string>
+    <string name="service_form_no_photos">Фотографии не выбраны</string>
+    <string name="service_form_photo_count">Фотографии · сохранено %1$d · добавлено %2$d</string>
+    <string name="service_form_comment">Комментарий</string>
+    <string name="service_form_next_reminder">Напомнить о следующем ТО</string>
+    <string name="service_form_reminder_title">Название напоминания</string>
+    <string name="service_form_reminder_date">Дата следующего ТО</string>
+    <string name="service_form_clear_date">Очистить дату следующего ТО</string>
+    <string name="service_form_reminder_mileage">Пробег следующего ТО</string>
+    <string name="service_form_default_reminder">Следующее ТО: %1$s</string>
+    <string name="service_form_work_error">Выберите работу из списка</string>
+    <string name="service_form_name_error">Введите название</string>
+    <string name="service_form_date_error">Выберите дату не позднее сегодняшней</string>
+    <string name="service_form_mileage_error">Введите целый неотрицательный пробег</string>
+    <string name="service_form_amount_error">Введите сумму с точностью до двух знаков</string>
+    <string name="service_form_quantity_error">Введите целое число больше нуля</string>
+    <string name="service_form_cost_overflow">Указанная сумма слишком велика</string>
+    <string name="service_form_reminder_date_error">Дата должна быть не раньше даты работы</string>
+    <string name="service_form_reminder_mileage_error">Введите целый пробег не меньше пробега работы</string>
+    <string name="service_form_reminder_missing">Укажите дату или пробег следующего ТО</string>
+    <string name="service_form_vehicle_changed">Активный автомобиль изменился. Откройте форму снова.</string>
+    <string name="service_form_vehicle_missing">Сначала добавьте автомобиль</string>
+    <string name="service_form_record_missing">Запись не найдена для выбранного автомобиля</string>
+    <string name="service_form_save_error">Не удалось сохранить обслуживание</string>
+    <string name="service_form_photo_error">Не удалось добавить фотографию</string>
+</resources>

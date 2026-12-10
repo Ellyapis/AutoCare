@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_next_title">Ближайшее ТО</string>
+    <string name="service_next_empty">Ближайшее ТО не запланировано</string>
+    <string name="home_next_service_loading">Загружаем напоминания…</string>
+    <string name="home_next_service_select_vehicle">Выберите автомобиль, чтобы увидеть его напоминания</string>
+    <string name="home_next_service_open">Открыть обслуживание</string>
+    <string name="service_other_reminders">Другие напоминания</string>
+    <string name="service_hide_other_reminders">Скрыть другие напоминания</string>
+    <string name="service_record_completion">Записать выполнение</string>
+    <string name="service_deadline_date">Срок %1$s</string>
+    <string name="service_deadline_mileage">Целевой пробег %1$s км</string>
+    <string name="service_distance_left">Осталось %1$s км</string>
+    <string name="service_due_today">Срок сегодня</string>
+    <string name="service_date_overdue">Просрочено по дате</string>
+    <string name="service_mileage_overdue">Просрочено по пробегу</string>
+    <plurals name="service_days_left">
+        <item quantity="one">Остался %1$s день</item>
+        <item quantity="few">Осталось %1$s дня</item>
+        <item quantity="many">Осталось %1$s дней</item>
+        <item quantity="other">Осталось %1$s дня</item>
+    </plurals>
+    <string name="service_history_title">История работ</string>
+    <string name="service_add_work">Добавить обслуживание</string>
+    <string name="service_add_first_work">Добавить первую работу</string>
+    <string name="service_first_work_hint">Добавьте первую выполненную работу, чтобы начать историю обслуживания.</string>
+    <string name="service_filter_label">Фильтр по типу работ</string>
+    <string name="service_filter_all">Все типы</string>
+    <string name="service_filter_empty">По выбранному типу работ ничего нет</string>
+    <string name="service_sort_newest">Сначала новые</string>
+    <string name="service_sort_oldest">Сначала старые</string>
+    <string name="service_history_money">%1$s ₽</string>
+    <string name="service_history_no_cost">Стоимость не указана</string>
+    <string name="service_history_mileage">%1$s км</string>
+    <string name="service_history_no_mileage">Пробег не указан</string>
+</resources>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/section_spacing"
+        android:paddingEnd="@dimen/section_spacing"
+        android:paddingBottom="@dimen/space_medium">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/date_field"
+            style="@style/Widget.AutoCare.FormField.Fuel"
+            android:hint="@string/fuel_editor_date">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="date" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/mileage_field"
+            style="@style/Widget.AutoCare.FormField.Fuel"
+            android:hint="@string/fuel_editor_mileage">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/mileage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/volume_field"
+            style="@style/Widget.AutoCare.FormField.Fuel"
+            android:hint="@string/fuel_editor_volume">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/volume"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/price_field"
+            style="@style/Widget.AutoCare.FormField.Fuel"
+            android:hint="@string/fuel_editor_price">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/price"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/total"
+            style="@style/TextAppearance.AutoCare.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:background="@drawable/bg_fuel_dialog_spinner"
+            android:orientation="vertical"
+            android:padding="@dimen/space_small">
+
+            <TextView
+                style="@style/TextAppearance.AutoCare.Supporting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/fuelType"
+                android:text="@string/fuel_editor_type" />
+            <Spinner
+                android:id="@+id/fuelType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp" />
+        </LinearLayout>
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/fullTank"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:textAppearance="@style/TextAppearance.AutoCare.Body"
+            android:text="@string/fuel_history_full_tank" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/comment_field"
+            style="@style/Widget.AutoCare.FormField.Fuel"
+            android:hint="@string/fuel_editor_comment">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/comment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences|textMultiLine"
+                android:gravity="top"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

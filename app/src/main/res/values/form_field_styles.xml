@@ -1,0 +1,24 @@
+<resources>
+    <style name="Widget.AutoCare.FormField.Outlined" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="Widget.AutoCare.FormField.Outlined.Spaced" parent="Widget.AutoCare.FormField.Outlined">
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+    <style name="Widget.AutoCare.FormField.Outlined.Section" parent="Widget.AutoCare.FormField.Outlined">
+        <item name="android:layout_marginTop">@dimen/space_medium</item>
+    </style>
+    <style name="Widget.AutoCare.FormField.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="Widget.AutoCare.FormField.Dropdown.Spaced" parent="Widget.AutoCare.FormField.Dropdown">
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+    <style name="Widget.AutoCare.FormField.Fuel" parent="Widget.AutoCare.FuelDialog.Field">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_small</item>
+    </style>
+</resources>

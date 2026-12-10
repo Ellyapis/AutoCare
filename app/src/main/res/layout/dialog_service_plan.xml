@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.AutoCare.FormField.Dropdown"
+            android:hint="@string/service_plan_name">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/plan_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:completionThreshold="1"
+                android:inputType="textCapSentences"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/ac_card"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ac_divider"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.AutoCare.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/service_plan_deadline"
+                    android:drawableStart="@drawable/ic_service"
+                    android:drawablePadding="8dp" />
+
+                <TextView
+                    style="@style/TextAppearance.AutoCare.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/service_plan_deadline_help" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/plan_date"
+                    style="@style/Widget.AutoCare.ScreenAction.Flat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/reminders_pick_date" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clear_plan_date"
+                    style="@style/Widget.AutoCare.ScreenAction.Flat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:text="@string/reminders_clear_date" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.AutoCare.FormField.Outlined"
+                    android:hint="@string/reminders_target_mileage">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/plan_mileage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.AutoCare.FormField.Outlined"
+            android:layout_marginTop="16dp"
+            android:hint="@string/reminders_description">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/plan_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences|textMultiLine" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

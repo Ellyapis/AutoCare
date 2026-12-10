@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/screen_horizontal_margin">
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/service_notifications"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/settings_service_notifications" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/document_notifications"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/settings_document_notifications" />
+        <TextView android:id="@+id/notification_status" style="@style/TextAppearance.AutoCare.Body"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/settings_notifications_blocked" />
+        <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Neutral" android:id="@+id/system_notification_settings"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/settings_system_notifications" />
+        <TextView style="@style/TextAppearance.AutoCare.CardTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:text="@string/settings_about" />
+        <TextView android:id="@+id/app_version" style="@style/TextAppearance.AutoCare.Body"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

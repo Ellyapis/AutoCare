@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_small">8dp</dimen>
+    <dimen name="space_medium">12dp</dimen>
+    <dimen name="space_card">16dp</dimen>
+    <dimen name="screen_horizontal_margin">20dp</dimen>
+    <dimen name="section_spacing">24dp</dimen>
+    <dimen name="card_corner_radius">20dp</dimen>
+    <dimen name="small_card_corner_radius">16dp</dimen>
+    <dimen name="button_corner_radius">16dp</dimen>
+    <dimen name="field_corner_radius">14dp</dimen>
+    <dimen name="text_display">28sp</dimen>
+    <dimen name="text_section">24sp</dimen>
+    <dimen name="text_card_title">18sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_supporting">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+</resources>

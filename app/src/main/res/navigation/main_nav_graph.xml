@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.autocare.ui.HomeFragment"
+        android:label="@string/nav_home" />
+    <fragment
+        android:id="@+id/fuelFragment"
+        android:name="com.example.autocare.ui.FuelFragment"
+        android:label="@string/nav_fuel" />
+    <fragment
+        android:id="@+id/serviceFragment"
+        android:name="com.example.autocare.ui.ServiceFragment"
+        android:label="@string/nav_service" />
+    <fragment
+        android:id="@+id/serviceFormFragment"
+        android:name="com.example.autocare.ui.ServiceFormFragment"
+        android:label="@string/service_form_add_title">
+        <argument android:name="serviceRecordId" app:argType="long" android:defaultValue="0L" />
+        <argument android:name="reminderId" app:argType="long" android:defaultValue="0L" />
+        <argument android:name="reminderVehicleId" app:argType="long" android:defaultValue="0L" />
+        <argument android:name="reminderTitle" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+    </fragment>
+    <fragment
+        android:id="@+id/serviceDetailsFragment"
+        android:name="com.example.autocare.ui.ServiceDetailsFragment"
+        android:label="@string/detail_service_title">
+        <argument android:name="serviceRecordId" app:argType="long" />
+    </fragment>
+    <fragment
+        android:id="@+id/statsFragment"
+        android:name="com.example.autocare.ui.StatsFragment"
+        android:label="@string/nav_stats" />
+    <fragment
+        android:id="@+id/garageFragment"
+        android:name="com.example.autocare.ui.GarageFragment"
+        android:label="@string/nav_garage" />
+    <fragment
+        android:id="@+id/documentsFragment"
+        android:name="com.example.autocare.ui.DocumentsFragment"
+        android:label="@string/documents_title" />
+    <fragment android:id="@+id/expenseHistoryFragment"
+        android:name="com.example.autocare.ui.ExpenseHistoryFragment" android:label="@string/expense_history" />
+    <fragment android:id="@+id/expenseFormFragment"
+        android:name="com.example.autocare.ui.ExpenseFormFragment" android:label="@string/expense_form">
+        <argument android:name="expenseVehicleId" app:argType="long" />
+        <argument android:name="expenseId" app:argType="long" android:defaultValue="0L" />
+    </fragment>
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.example.autocare.ui.SettingsFragment" android:label="@string/settings_title" />
+</navigation>

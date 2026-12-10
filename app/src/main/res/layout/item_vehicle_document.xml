@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" app:cardBackgroundColor="@color/ac_card" app:cardCornerRadius="@dimen/small_card_corner_radius" app:cardElevation="0dp" app:strokeColor="@color/ac_divider" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+        <ImageView android:id="@+id/documentThumbnail" android:layout_width="60dp" android:layout_height="72dp" android:background="@color/ac_surface_variant" android:contentDescription="@string/document_preview" android:scaleType="centerCrop" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/documentTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ac_text_primary" android:textSize="15sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
+            <TextView android:id="@+id/documentDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/ac_text_secondary" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+            <TextView android:id="@+id/documentExpiry" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:textSize="12sp" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/documentEdit" android:layout_width="wrap_content" android:layout_height="40dp" android:minWidth="48dp" android:text="@string/edit" android:textSize="12sp" />
+                <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/documentDelete" android:layout_width="wrap_content" android:layout_height="40dp" android:minWidth="48dp" android:text="@string/delete" android:textSize="12sp" android:textColor="@color/ac_error" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

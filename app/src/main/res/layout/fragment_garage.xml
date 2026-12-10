@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ac_background"
+    android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="@dimen/screen_horizontal_margin" android:paddingTop="20dp" android:paddingEnd="@dimen/screen_horizontal_margin" android:paddingBottom="24dp">
+        <TextView style="@style/TextAppearance.AutoCare.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/my_vehicles" />
+        <include android:id="@+id/vehicles_empty_state" layout="@layout/view_empty_state" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+        <LinearLayout android:id="@+id/vehicles_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/add_vehicle_button"
+            style="@style/Widget.AutoCare.ScreenAction.Tonal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/add_vehicle" app:icon="@drawable/ic_car" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/documents_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="72dp"
+            app:cardBackgroundColor="@color/ac_card"
+            app:cardCornerRadius="@dimen/small_card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ac_divider"
+            app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:padding="20dp">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" android:src="@drawable/ic_document" app:tint="@color/ac_primary" />
+                <TextView style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:text="@string/documents_title" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/settings_title" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/ac_card"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ac_divider"
+            app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                <TextView style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_title" />
+                <RadioGroup android:id="@+id/theme_radio_group" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/theme_system" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_system" />
+                    <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/theme_light" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_light" />
+                    <com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/theme_dark" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_dark" />
+                </RadioGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/ac_card"
+            app:cardCornerRadius="@dimen/small_card_corner_radius"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ac_divider"
+            app:strokeWidth="1dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="20dp">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" android:src="@drawable/ic_currency" app:tint="@color/ac_primary" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/garage_currency_title" />
+                    <TextView style="@style/TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/garage_currency_value" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.AutoCare.ScreenAction.Neutral" android:id="@+id/settings_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/settings_title" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

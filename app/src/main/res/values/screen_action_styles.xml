@@ -1,0 +1,55 @@
+<resources>
+    <style name="Widget.AutoCare.ScreenAction" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/ac_button_fill</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="strokeColor">@color/ac_divider</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textColor">@color/ac_on_button_fill</item>
+        <item name="iconTint">@color/ac_on_button_fill</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconPadding">10dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="Widget.AutoCare.FilledButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/ac_button_fill</item>
+        <item name="android:textColor">@color/ac_on_button_fill</item>
+        <item name="iconTint">@color/ac_on_button_fill</item>
+    </style>
+    <style name="Widget.AutoCare.ScreenAction.Tonal">
+        <item name="backgroundTint">@color/ac_button_fill</item>
+        <item name="android:textColor">@color/ac_on_button_fill</item>
+        <item name="iconTint">@color/ac_on_button_fill</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.AutoCare.ScreenAction.Flat">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/ac_text_primary</item>
+        <item name="iconTint">@color/ac_primary</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.AutoCare.ScreenAction.Neutral">
+        <item name="backgroundTint">@color/ac_neutral_button_fill</item>
+        <item name="android:textColor">@color/ac_text_primary</item>
+        <item name="iconTint">@color/ac_text_primary</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.AutoCare.ScreenAction.Tile" parent="Widget.AutoCare.ScreenAction.Neutral">
+        <item name="backgroundTint">@color/ac_quick_action_fill</item>
+        <item name="iconTint">@color/ac_primary</item>
+        <item name="android:minHeight">88dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="iconGravity">top</item>
+    </style>
+    <style name="ThemeOverlay.AutoCare.ScreenActions" parent="">
+        <item name="materialButtonStyle">@style/Widget.AutoCare.ScreenAction.Tonal</item>
+    </style>
+    <string name="home_quick_actions_title">Быстрые действия</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/screen_horizontal_margin">
+    <com.google.android.material.button.MaterialButton android:id="@+id/add_expense" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_add"  />
+    <Spinner android:id="@+id/category_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/expense_category" />
+    <Spinner android:id="@+id/period_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/expense_period" />
+    <TextView android:id="@+id/empty_history" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_empty"  />
+    <LinearLayout android:id="@+id/expense_rows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

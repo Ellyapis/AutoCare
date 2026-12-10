@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="24dp" android:paddingTop="12dp" android:paddingBottom="16dp">
+        <TextView style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="@string/vehicle_identity_heading" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/brand_layout" style="@style/Widget.AutoCare.FormField.Dropdown" android:hint="@string/brand">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/brand_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:completionThreshold="1" android:inputType="textCapWords|textNoSuggestions" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/model_layout" style="@style/Widget.AutoCare.FormField.Dropdown.Spaced" android:hint="@string/model">
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/model_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:completionThreshold="1" android:inputType="textCapWords|textNoSuggestions" android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/year_layout" style="@style/Widget.AutoCare.FormField.Outlined.Spaced" android:hint="@string/year_optional">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/year_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/registration_layout" style="@style/Widget.AutoCare.FormField.Outlined.Spaced" android:hint="@string/registration_optional">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/registration_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapWords|textNoSuggestions" android:imeOptions="actionNext" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView style="@style/TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:text="@string/registration_format_hint" />
+        <TextView style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:layout_marginTop="16dp" android:text="@string/vehicle_specs_heading" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/fuel_layout" style="@style/Widget.AutoCare.FormField.Dropdown.Spaced" android:hint="@string/fuel_type" android:labelFor="@id/fuel_input">
+            <AutoCompleteTextView android:id="@+id/fuel_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="none" android:padding="16dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/engine_layout" style="@style/Widget.AutoCare.FormField.Outlined.Spaced" android:hint="@string/engine_volume_optional">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/engine_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/mileage_layout" style="@style/Widget.AutoCare.FormField.Outlined.Spaced" android:hint="@string/current_mileage">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/mileage_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/photo_button" style="@style/Widget.AutoCare.ScreenAction" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/choose_photo" app:icon="@drawable/ic_car" />
+        <ImageView android:id="@+id/photo_preview" android:layout_width="match_parent" android:layout_height="150dp" android:layout_marginTop="8dp" android:scaleType="centerCrop" android:contentDescription="@string/vehicle_photo" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="expense_add">Добавить расход</string>
+    <string name="expense_history">История прочих расходов</string>
+    <string name="expense_form">Расход</string>
+    <string name="expense_name">Название</string>
+    <string name="expense_category">Категория</string>
+    <string name="expense_amount">Сумма, ₽</string>
+    <string name="expense_comment">Комментарий (необязательно)</string>
+    <string name="expense_pick_photo">Выбрать фото чека</string>
+    <string name="expense_open_photo">Открыть фото чека</string>
+    <string name="expense_remove_photo">Удалить фото чека</string>
+    <string name="expense_save">Сохранить расход</string>
+    <string name="expense_delete">Удалить расход</string>
+    <string name="expense_confirm_delete">Удалить эту запись вместе с фото чека?</string>
+    <string name="expense_empty">За выбранный период расходов нет</string>
+    <string name="expense_all_categories">Все категории</string>
+    <string name="expense_period">Период</string>
+    <string name="expense_all_time">Всё время</string>
+    <string name="expense_current_month">Текущий месяц</string>
+    <string name="expense_last_month">Прошлый месяц</string>
+    <string name="expense_current_year">Текущий год</string>
+    <string name="expense_wash">Мойка</string>
+    <string name="expense_parking">Парковка</string>
+    <string name="expense_insurance">Страховка</string>
+    <string name="expense_fine">Штраф</string>
+    <string name="expense_other">Прочее</string>
+    <string name="expense_legacy_fuel">Топливо (архив)</string>
+    <string name="expense_line">%1$s · %2$s\n%3$s · %4$s</string>
+    <string name="expense_required">Введите название</string>
+    <string name="expense_bad_amount">Введите положительную сумму с точностью до копеек</string>
+    <string name="expense_error">Не удалось выполнить операцию с расходом</string>
+    <string name="expense_no_record">Запись расхода недоступна</string>
+    <string name="expense_fuel_count">Количество заправок</string>
+    <string name="expense_fuel_trend">Динамика затрат на топливо</string>
+    <string name="stats_mileage_missing">Нет показаний пробега на %1$s</string>
+    <string name="stats_mileage_no_distance">Показания на границах периода не дают положительного пробега</string>
+    <string name="home_add_fuel">Добавить заправку</string>
+    <string name="home_add_service">Добавить обслуживание</string>
+    <string name="home_update_mileage">Обновить пробег</string>
+    <string name="home_mileage_invalid">Введите пробег не меньше текущего</string>
+    <string name="home_mileage_error">Не удалось обновить пробег</string>
+    <string name="home_no_deadline">Нет документов со сроком действия</string>
+    <string name="home_document_deadline">Документ · %1$s · %2$s</string>
+    <string name="home_month_fuel_count">Заправок за месяц: %1$d</string>
+    <string name="home_operation">%1$s · %2$s · %3$s</string>
+</resources>

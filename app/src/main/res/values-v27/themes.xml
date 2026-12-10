@@ -1,0 +1,5 @@
+﻿<resources>
+    <style name="Theme.AutoCare" parent="Base.Theme.AutoCare">
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

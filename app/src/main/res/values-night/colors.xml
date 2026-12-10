@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ac_primary">#FFFF7138</color>
+    <color name="ac_on_primary">#FF351100</color>
+    <color name="ac_primary_container">#FF6B2B12</color>
+    <color name="ac_on_primary_container">#FFFFDBCD</color>
+    <color name="ac_success">#FF69D59A</color>
+    <color name="ac_warning">#FFE5A12B</color>
+    <color name="ac_error">#FFFFB4AB</color>
+    <color name="ac_info">#FF4789D8</color>
+    <color name="ac_background">#FF101216</color>
+    <color name="ac_surface">#FF181C22</color>
+    <color name="ac_card">#FF1E232B</color>
+    <color name="ac_surface_variant">#FF262C35</color>
+    <color name="ac_text_primary">#FFF4F5F7</color>
+    <color name="ac_text_secondary">#FFA1A8B3</color>
+    <color name="ac_divider">#FF303640</color>
+    <color name="ac_chart_neutral">#FF8994A3</color>
+    <color name="ac_neutral_button_fill">#38424F</color>
+    <color name="ac_quick_action_fill">@color/ac_card</color>
+</resources>

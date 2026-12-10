@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.AutoCare" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="materialButtonStyle">@style/Widget.AutoCare.FilledButton</item>
+        <item name="colorPrimary">@color/ac_primary</item>
+        <item name="colorOnPrimary">@color/ac_on_primary</item>
+        <item name="colorPrimaryContainer">@color/ac_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ac_on_primary_container</item>
+        <item name="colorSecondary">@color/ac_success</item>
+        <item name="colorSecondaryContainer">@color/ac_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ac_on_primary_container</item>
+        <item name="colorError">@color/ac_error</item>
+        <item name="colorSurface">@color/ac_surface</item>
+        <item name="colorOnSurface">@color/ac_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ac_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ac_text_secondary</item>
+        <item name="colorOutline">@color/ac_divider</item>
+        <item name="android:colorBackground">@color/ac_background</item>
+        <item name="android:statusBarColor">@color/ac_background</item>
+        <item name="android:navigationBarColor">@color/ac_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.AutoCare" parent="Base.Theme.AutoCare" />
+</resources>

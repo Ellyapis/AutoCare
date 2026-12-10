@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_odometer_title">Обновить показание одометра?</string>
+    <string name="fuel_odometer_message">Заправка сохранена. Установить пробег автомобиля %1$d км?</string>
+    <string name="fuel_odometer_keep">Оставить текущий</string>
+    <string name="fuel_odometer_confirm">Обновить</string>
+    <string name="fuel_odometer_error">Не удалось обновить пробег</string>
+    <string name="fuel_odometer_check_error">Заправка сохранена. Не удалось проверить текущий пробег</string>
+    <string name="service_remaining_mileage">До ТО осталось %1$d км</string>
+</resources>

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/service_form_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ac_background"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/form_fields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_horizontal_margin"
+            android:paddingTop="@dimen/space_card"
+            android:paddingEnd="@dimen/screen_horizontal_margin"
+            android:paddingBottom="@dimen/space_card">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/service_type_field"
+                style="@style/Widget.AutoCare.FormField.Dropdown"
+                android:hint="@string/service_form_work"
+                app:boxBackgroundColor="@color/ac_surface_variant">
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/service_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/work_name_field"
+                style="@style/Widget.AutoCare.FormField.Outlined.Section"
+                android:hint="@string/service_form_work_name"
+                app:boxBackgroundColor="@color/ac_surface_variant"
+                android:visibility="gone">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/work_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView
+                android:id="@+id/completion_hint"
+                style="@style/TextAppearance.AutoCare.Supporting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/service_form_completion_hint" />
+
+            <LinearLayout
+                android:id="@+id/date_mileage_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_medium"
+                android:baselineAligned="false"
+                android:orientation="vertical">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/date_field"
+                    style="@style/Widget.AutoCare.FormField.Outlined"
+                    android:hint="@string/service_form_date"
+                    app:boxBackgroundColor="@color/ac_surface_variant">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/date"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:cursorVisible="false" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/mileage_field"
+                    style="@style/Widget.AutoCare.FormField.Outlined"
+                    android:hint="@string/service_form_mileage"
+                    app:boxBackgroundColor="@color/ac_surface_variant"
+                    app:suffixText="@string/service_form_km">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/mileage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/manual_total_field"
+                style="@style/Widget.AutoCare.FormField.Outlined.Section"
+                android:hint="@string/service_form_cost"
+                app:boxBackgroundColor="@color/ac_surface_variant"
+                app:suffixText="@string/service_form_rubles">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/manual_total"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView
+                android:id="@+id/final_total"
+                style="@style/TextAppearance.AutoCare.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/toggle_details"
+                style="@style/Widget.AutoCare.ServiceForm.SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_small"
+                android:text="@string/service_form_add_details" />
+
+            <LinearLayout
+                android:id="@+id/details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/labor_cost_field"
+                    style="@style/Widget.AutoCare.FormField.Outlined.Section"
+                    android:hint="@string/service_form_labor"
+                    app:boxBackgroundColor="@color/ac_surface_variant"
+                    app:suffixText="@string/service_form_rubles">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/labor_cost"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <TextView
+                    style="@style/TextAppearance.AutoCare.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_card"
+                    android:text="@string/service_form_parts" />
+                <LinearLayout
+                    android:id="@+id/parts_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+                <TextView
+                    android:id="@+id/parts_total"
+                    style="@style/TextAppearance.AutoCare.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/add_part"
+                    style="@style/Widget.AutoCare.ServiceForm.SecondaryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/service_form_add_part" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/add_photos"
+                    style="@style/Widget.AutoCare.ServiceForm.SecondaryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_small"
+                    android:text="@string/service_form_add_photos" />
+                <TextView
+                    android:id="@+id/photos_count"
+                    style="@style/TextAppearance.AutoCare.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/service_form_no_photos" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/comment_field"
+                    style="@style/Widget.AutoCare.FormField.Outlined.Section"
+                    android:hint="@string/service_form_comment"
+                    app:boxBackgroundColor="@color/ac_surface_variant">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/comment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:gravity="top"
+                        android:minLines="2" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/create_reminder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_medium"
+                    android:text="@string/service_form_next_reminder" />
+                <LinearLayout
+                    android:id="@+id/reminder_fields"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/reminder_title_field"
+                        style="@style/Widget.AutoCare.FormField.Outlined.Section"
+                        android:hint="@string/service_form_reminder_title"
+                        app:boxBackgroundColor="@color/ac_surface_variant">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/reminder_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textCapSentences" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/reminder_date_field"
+                        style="@style/Widget.AutoCare.FormField.Outlined.Section"
+                        android:hint="@string/service_form_reminder_date"
+                        app:boxBackgroundColor="@color/ac_surface_variant">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/reminder_date"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="none"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:cursorVisible="false" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.button.MaterialButton
+                        style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/clear_reminder_date"
+                    android:textColor="@color/ac_text_primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/service_form_clear_date" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/reminder_mileage_field"
+                        style="@style/Widget.AutoCare.FormField.Outlined"
+                        android:hint="@string/service_form_reminder_mileage"
+                        app:boxBackgroundColor="@color/ac_surface_variant"
+                        app:suffixText="@string/service_form_km">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/reminder_mileage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save_service"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_horizontal_margin"
+        android:layout_marginTop="@dimen/space_xs"
+        android:layout_marginEnd="@dimen/screen_horizontal_margin"
+        android:layout_marginBottom="@dimen/space_small"
+        android:text="@string/save" />
+</LinearLayout>

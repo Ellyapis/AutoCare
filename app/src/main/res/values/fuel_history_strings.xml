@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_add_record">Добавить заправку</string>
+    <string name="fuel_add_first_record">Добавить первую заправку</string>
+    <string name="fuel_history_title">История</string>
+    <string name="fuel_history_group_collapsed">Свёрнуто</string>
+    <string name="fuel_history_group_expanded">Развёрнуто</string>
+    <string name="fuel_history_empty_hint">Здесь появится история заправок.</string>
+    <string name="fuel_period_all_time">За всё время</string>
+    <string name="fuel_period_month_to_date">С начала месяца</string>
+    <string name="fuel_average_unavailable">Мало данных</string>
+    <string name="fuel_summary_spend_title">На топливо</string>
+    <string name="fuel_summary_count_title">Заправок</string>
+    <string name="fuel_average_unit">л/100 км</string>
+    <string name="fuel_spend_unit">₽</string>
+    <string name="fuel_summary_total_volume">За всё время · %1$s л</string>
+    <string name="fuel_history_cost">%1$s ₽</string>
+    <string name="fuel_history_litres">%1$s л</string>
+    <string name="fuel_history_mileage">%1$s км</string>
+    <string name="fuel_history_full_tank">Полный бак</string>
+</resources>

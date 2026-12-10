@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recovery_in_progress">Восстанавливаем данные из резервной копии…</string>
+    <string name="recovery_failed">Не удалось восстановить данные из резервной копии.</string>
+    <string name="recovery_retry">Повторить попытку</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/screen_horizontal_margin">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/expense_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/expense_name" android:inputType="textCapSentences" />
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/expense_amount" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/expense_amount" android:inputType="numberDecimal" />
+    <Spinner android:id="@+id/expense_category" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:contentDescription="@string/expense_category" />
+    <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/expense_date" android:layout_width="match_parent" android:layout_height="wrap_content"  />
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/expense_comment" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/expense_comment" android:inputType="textCapSentences|textMultiLine" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/pick_receipt" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_pick_photo"  />
+    <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Tonal" android:id="@+id/open_receipt" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_open_photo"  />
+    <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/remove_receipt" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_remove_photo"  />
+    <com.google.android.material.button.MaterialButton android:id="@+id/save_expense" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_save"  />
+    <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/delete_expense" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/expense_delete"  />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
