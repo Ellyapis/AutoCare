@@ -44,4 +44,6 @@
     <string name="home_document_deadline">Документ · %1$s · %2$s</string>
     <string name="home_month_fuel_count">Заправок за месяц: %1$d</string>
     <string name="home_operation">%1$s · %2$s · %3$s</string>
+    <string name="expense_custom_name">Своё название</string>
+    <string name="expense_choose_name">Выберите название из списка</string>
 </resources>

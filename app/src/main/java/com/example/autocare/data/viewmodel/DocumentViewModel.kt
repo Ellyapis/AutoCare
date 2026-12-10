@@ -70,8 +70,41 @@ class DocumentViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    suspend fun recognize(path: String, mime: String): DocumentRecognitionResult = withContext(Dispatchers.IO) {
-        recognition.recognize(safeFile(path), mime)
+    suspend fun cropPreview(path: String): android.graphics.Bitmap = withContext(Dispatchers.IO) {
+        val file = safeFile(path)
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.path, options)
+        var sample = 1
+        while (maxOf(options.outWidth, options.outHeight) / sample > 3000) sample *= 2
+        requireNotNull(BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample }))
+    }
+
+    suspend fun replacePhoto(document: VehicleDocumentEntity, croppedPath: String) =
+        repository.replacePhoto(document.id, document.filePath, croppedPath)
+
+    suspend fun cropImage(photo: android.graphics.Bitmap, corners: FloatArray): String = withContext(Dispatchers.IO) {
+        fun side(a: Int, b: Int) = kotlin.math.hypot(corners[a]-corners[b], corners[a+1]-corners[b+1])
+        val width = maxOf(side(0, 2), side(4, 6)).toInt().coerceIn(1, 3000)
+        val height = maxOf(side(2, 4), side(6, 0)).toInt().coerceIn(1, 3000)
+        val right = width.toFloat()
+        val bottom = height.toFloat()
+        val destination = floatArrayOf(0f, 0f, right, 0f, right, bottom, 0f, bottom)
+        val transform = android.graphics.Matrix()
+        check(transform.setPolyToPoly(corners, 0, destination, 0, 4))
+        val output = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
+        val temporary = File.createTempFile("crop_", ".jpg", getApplication<Application>().cacheDir)
+        try {
+            android.graphics.Canvas(output).drawBitmap(photo, transform, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+            temporary.outputStream().use { check(output.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it)) }
+            store.copyDocumentFrom(temporary.inputStream(), "documents", "jpg", DocumentRecognitionService.MAX_FILE_BYTES)
+        } finally {
+            output.recycle()
+            temporary.delete()
+        }
+    }
+
+    suspend fun recognize(path: String, mime: String, knownLicense: Boolean = false): DocumentRecognitionResult = withContext(Dispatchers.IO) {
+        recognition.recognize(safeFile(path), mime, knownLicense)
     }
 
     suspend fun getReminder(documentId: Long) = reminderRepository.getDocumentReminder(documentId)

@@ -54,6 +54,19 @@ class VehicleDocumentRepository(private val database: AutoCareDatabase, mediaFil
         oldFilePath?.let { cleanup.afterCommit(listOf(it)) }
     }
 
+    suspend fun replacePhoto(id: Long, expectedPath: String?, croppedPath: String): VehicleDocumentEntity {
+        val updated = database.withStagedFiles(cleanup, listOf(croppedPath)) {
+            val current = dao.getById(id) ?: throw RepositoryException.RecordNotFound
+            check(current.filePath == expectedPath)
+            val replacement = current.copy(filePath = croppedPath, mimeType = "image/jpeg",
+                updatedAt = System.currentTimeMillis())
+            check(dao.update(replacement) == 1)
+            replacement
+        }
+        expectedPath?.let { cleanup.afterCommit(listOf(it)) }
+        return updated
+    }
+
     suspend fun delete(vehicleId: Long?, documentId: Long): Boolean {
         var oldFilePath: String? = null
         val deleted = database.withTransaction {

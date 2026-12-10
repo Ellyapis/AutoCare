@@ -61,6 +61,7 @@ class DocumentsFragment : Fragment() {
     private var editForm: DialogDocumentFormBinding? = null
     private var editDialog: androidx.appcompat.app.AlertDialog? = null
     private var applyRecognition: ((DocumentRecognitionResult) -> Unit)? = null
+    private var cropDialog: androidx.appcompat.app.AlertDialog? = null
     private var editSaved = false
 
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(::handlePickedUri) }
@@ -193,7 +194,7 @@ class DocumentsFragment : Fragment() {
                 stagedPath?.let { runCatching { documentsVm.discard(it) } }
                 stagedPath = newPath
                 stagedMime = mime
-                val recognition = runCatching { documentsVm.recognize(newPath, mime) }
+                val recognition = runCatching { documentsVm.recognize(newPath, mime, ownerScope) }
                     .onFailure { failure ->
                         val message = when ((failure as? RecognitionFailure)?.reason) {
                             RecognitionFailure.Reason.MODEL_STORAGE,
@@ -205,19 +206,81 @@ class DocumentsFragment : Fragment() {
                         }
                         Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
                     }
-                    .getOrElse { DocumentRecognitionResult(null, RecognitionConfidence.LOW) }
+                    .getOrNull()
                 if (editForm != null) {
                     editForm?.removeDocumentFile?.isVisible = true
+                    editForm?.cropPhoto?.isVisible = mime.startsWith("image/")
                     recognition?.suggestedType?.let { setTypeSelection(editForm!!, it, ownerScope) }
                     recognition?.let { showRecognitionNotice(it, updateEditor = true) }
                     return@launch
                 }
-                promptRecognition(recognition)
+                if (recognition == null) {
+                    openEditor(null, stagedPath, stagedMime, null, manualRecognition = true)
+                } else {
+                    promptRecognition(recognition)
+                }
             } catch (_: Throwable) {
                 stagedPath?.let { runCatching { documentsVm.discard(it) } }; stagedPath = null; stagedMime = null
                 showError()
             } finally {
                 cameraSource?.delete()
+            }
+        }
+    }
+
+    private fun cropAttachment(path: String, form: DialogDocumentFormBinding) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val photo = runCatching { documentsVm.cropPreview(path) }.getOrElse { showError(); return@launch }
+            if (editForm !== form || (stagedPath ?: editingDocument?.filePath) != path || !form.cropPhoto.isVisible) return@launch
+            if (cropDialog?.isShowing == true) return@launch
+            val preview = DocumentCropView(requireContext(), photo).apply {
+                minimumHeight = (resources.displayMetrics.heightPixels * .32f).toInt()
+            }
+            val dialog = MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.document_crop)
+                .setMessage(R.string.document_crop_hint)
+                .setView(preview)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(if (editingDocument == null) R.string.document_crop_apply else R.string.document_save_photo, null)
+                .show()
+            cropDialog = dialog
+            dialog.setOnDismissListener { if (cropDialog === dialog) cropDialog = null }
+            dialog.window?.setLayout((resources.displayMetrics.widthPixels * .94f).toInt(),
+                (resources.displayMetrics.heightPixels * .78f).toInt())
+            dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val corners = preview.selection()
+                it.isEnabled = false
+                dialog.setCancelable(false)
+                dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE).isEnabled = false
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        val cropped = documentsVm.cropImage(photo, corners)
+                        if (editForm !== form) {
+                            documentsVm.discard(cropped)
+                            return@launch
+                        }
+                        val previous = stagedPath
+                        val existing = editingDocument
+                        if (existing == null) {
+                            stagedPath = cropped
+                            stagedMime = "image/jpeg"
+                        } else {
+                            editingDocument = documentsVm.replacePhoto(existing, cropped)
+                            stagedPath = null
+                            stagedMime = null
+                        }
+                        Toast.makeText(requireContext(), if (existing == null) R.string.document_crop_staged
+                            else R.string.document_crop_saved, Toast.LENGTH_SHORT).show()
+                        previous?.let { runCatching { documentsVm.discard(it) } }
+                        val result = runCatching { documentsVm.recognize(cropped, "image/jpeg", ownerScope) }.getOrNull()
+                        if (result != null && editForm === form) applyRecognition?.invoke(result)
+                        form.replaceDocumentFile.setText(R.string.document_replace_file)
+                    } catch (_: Exception) {
+                        if (isAdded) showError()
+                    } finally {
+                        dialog.dismiss()
+                    }
+                }
             }
         }
     }
@@ -293,8 +356,8 @@ class DocumentsFragment : Fragment() {
         var issueDate = existing?.issueDate ?: recognition?.issueDate
         var expiryDate = existing?.expirationDate ?: recognition?.expiryDate
         fun updateDateButtons() {
-            form.issueDate.text = issueDate?.format(DATE_FORMAT) ?: getString(R.string.document_issue_date)
-            form.expiryDate.text = expiryDate?.format(DATE_FORMAT) ?: getString(R.string.document_expiry_date)
+            form.issueDate.text = issueDate?.format(DATE_FORMAT) ?: getString(R.string.document_select_date)
+            form.expiryDate.text = expiryDate?.format(DATE_FORMAT) ?: getString(R.string.document_select_date)
         }
         updateDateButtons()
         applyRecognition = { result ->
@@ -306,8 +369,8 @@ class DocumentsFragment : Fragment() {
                 form.documentCommentContainer.isVisible = false
                 form.dateSuggestion.isVisible = false
                 result.licenseNumber?.let { form.documentNumber.setText(it) }
-                result.issueDate?.let { issueDate = it }
-                result.expiryDate?.let { expiryDate = it }
+                if (issueDate == null) issueDate = result.issueDate
+                if (expiryDate == null) expiryDate = result.expiryDate
                 updateDateButtons()
             }
         }
@@ -335,15 +398,20 @@ class DocumentsFragment : Fragment() {
         listOf(form.remind30, form.remind14, form.remind7, form.remind1, form.remind0).forEach { it.isVisible = form.documentReminderEnabled.isChecked }
         form.replaceDocumentFile.text = getString(if (existing == null) R.string.document_choose_file else R.string.document_replace_file)
         form.replaceDocumentFile.setOnClickListener { chooseReplacementSource() }
-        var keepExistingFile = true
+        var removedPath: String? = null
         form.removeDocumentFile.isVisible = existing?.filePath != null || path != null
+        form.cropPhoto.isVisible = form.removeDocumentFile.isVisible && (mime ?: existing?.mimeType)?.startsWith("image/") == true
+        form.cropPhoto.setOnClickListener {
+            (stagedPath ?: editingDocument?.filePath)?.let { cropAttachment(it, form) }
+        }
         form.removeDocumentFile.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext()).setMessage(R.string.document_remove_attachment_confirm)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.document_remove_attachment) { _, _ ->
                     discardStaged()
-                    keepExistingFile = false
+                    removedPath = editingDocument?.filePath
                     form.removeDocumentFile.isVisible = false
+                    form.cropPhoto.isVisible = false
                     form.replaceDocumentFile.setText(R.string.document_choose_file)
                 }.show()
         }
@@ -358,8 +426,8 @@ class DocumentsFragment : Fragment() {
             dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val type = if (driverLicenseForm) VehicleDocumentRepository.TYPE_DRIVER_LICENSE else types.getOrNull(form.documentType.selectedItemPosition - if (manualRecognition) 1 else 0)
                 val title = if (driverLicenseForm) getString(R.string.document_type_license) else form.documentName.text?.toString()?.trim().orEmpty()
-                val filePath = stagedPath ?: existing?.filePath?.takeIf { keepExistingFile }
-                val fileMime = stagedMime ?: existing?.mimeType?.takeIf { keepExistingFile } ?: "image/*"
+                val filePath = stagedPath ?: editingDocument?.filePath?.takeUnless { it == removedPath }
+                val fileMime = stagedMime ?: editingDocument?.mimeType?.takeIf { filePath != null } ?: "image/*"
                 if (type == null || title.isBlank()) {
                     Toast.makeText(requireContext(), R.string.document_form_required, Toast.LENGTH_SHORT).show(); return@setOnClickListener
                 }
@@ -567,7 +635,11 @@ class DocumentsFragment : Fragment() {
 
     private fun showError() = Toast.makeText(requireContext(), R.string.document_generic_error, Toast.LENGTH_LONG).show()
 
-    override fun onDestroyView() { super.onDestroyView(); _binding = null }
+    override fun onDestroyView() {
+        cropDialog?.dismiss()
+        super.onDestroyView()
+        _binding = null
+    }
 
     private companion object {
         val DATE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("ru-RU"))

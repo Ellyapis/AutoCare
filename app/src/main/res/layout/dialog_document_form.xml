@@ -1,97 +1,51 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:clipToPadding="false"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="16dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:descendantFocusability="beforeDescendants">
-
-        <TextView
-            android:id="@+id/formIntro"
-            style="TextAppearance.AutoCare.Supporting"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:text="@string/document_form_intro" />
-
-        <LinearLayout
-            android:id="@+id/documentTypeContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="12dp">
-            <TextView style="TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/document_type_section" android:layout_marginBottom="4dp" />
-            <Spinner android:id="@+id/documentType" android:layout_width="match_parent" android:layout_height="52dp" />
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="8dp" android:paddingBottom="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:descendantFocusability="beforeDescendants">
+        <LinearLayout style="@style/DocumentEditorPanel">
+            <TextView android:id="@+id/formIntro" style="@style/TextAppearance.AutoCare.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:text="@string/document_details_section" android:drawableStart="@drawable/ic_document" android:drawablePadding="10dp" android:gravity="center_vertical" android:drawableTint="@color/ac_primary" />
+            <LinearLayout android:id="@+id/documentTypeContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView style="TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/document_type_section" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/documentType" android:layout_width="match_parent" android:layout_height="52dp" />
+            </LinearLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/documentNameContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:hint="@string/document_name" style="@style/Widget.AutoCare.FormField.Outlined">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/documentName" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/documentNumberContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:hint="@string/document_number_optional" style="@style/Widget.AutoCare.FormField.Outlined">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/documentNumber" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/documentCommentContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="12dp" android:hint="@string/document_comment_optional" style="@style/Widget.AutoCare.FormField.Outlined">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/documentComment" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:minLines="2" />
+            </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/documentNameContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:hint="@string/document_name">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/documentName" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/documentNumberContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:hint="@string/document_number_optional">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/documentNumber" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <TextView style="TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/document_date_section" android:layout_marginBottom="8dp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-            <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/issueDate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="52dp" android:text="@string/document_issue_date" />
-            <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/expiryDate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:minHeight="52dp" android:text="@string/document_expiry_date" />
+        <LinearLayout style="@style/DocumentEditorPanel">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="@string/document_date_section" style="@style/TextAppearance.AutoCare.CardTitle" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/document_issue_date" style="@style/TextAppearance.AutoCare.Supporting" />
+                <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/issueDate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:minHeight="52dp" android:text="@string/document_issue_date" android:layout_marginStart="6dp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/document_expiry_date" style="@style/TextAppearance.AutoCare.Supporting" />
+                <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/expiryDate" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:minHeight="52dp" android:text="@string/document_expiry_date" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/clearDates" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/document_clear_dates" />
+                <TextView android:id="@+id/dateSuggestion" style="TextAppearance.AutoCare.Supporting" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:padding="8dp" android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-            <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/clearDates" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/document_clear_dates" />
-            <TextView android:id="@+id/dateSuggestion" style="TextAppearance.AutoCare.Supporting" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:padding="8dp" android:visibility="gone" />
+        <LinearLayout style="@style/DocumentEditorPanel">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="@string/document_file_section" style="@style/TextAppearance.AutoCare.CardTitle" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/replaceDocumentFile" style="@style/Widget.AutoCare.ScreenAction" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="12dp" android:minHeight="52dp" android:text="@string/document_choose_file" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/cropPhoto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/document_crop" style="@style/Widget.AutoCare.ScreenAction.Flat" />
+            <com.google.android.material.button.MaterialButton style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/remove_document_file" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/document_remove_attachment" />
         </LinearLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/documentCommentContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp"
-            android:hint="@string/document_comment_optional">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/documentComment" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:minLines="2" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.button.MaterialButton
-                style="@style/Widget.AutoCare.ScreenAction.Flat" android:id="@+id/remove_document_file"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/document_remove_attachment" />
-            <com.google.android.material.button.MaterialButton
-            android:id="@+id/replaceDocumentFile"
-            style="@style/Widget.AutoCare.ScreenAction"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp"
-            android:minHeight="52dp"
-            android:text="@string/document_choose_file" />
-
-        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/documentReminderEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/document_reminders" />
-        <CheckBox android:id="@+id/remind30" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_30_days" />
-        <CheckBox android:id="@+id/remind14" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_14_days" />
-        <CheckBox android:id="@+id/remind7" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_7_days" />
-        <CheckBox android:id="@+id/remind1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_1_day" />
-        <CheckBox android:id="@+id/remind0" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_on_expiry" />
+        <LinearLayout style="@style/DocumentEditorPanel">
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/documentReminderEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/document_reminders" />
+            <CheckBox android:id="@+id/remind30" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_30_days" />
+            <CheckBox android:id="@+id/remind14" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_14_days" />
+            <CheckBox android:id="@+id/remind7" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_7_days" />
+            <CheckBox android:id="@+id/remind1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_1_day" />
+            <CheckBox android:id="@+id/remind0" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/remind_on_expiry" />
+        </LinearLayout>
         <TextView android:id="@+id/documentDisclaimer" style="TextAppearance.AutoCare.Supporting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:text="@string/document_recognition_disclaimer" android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

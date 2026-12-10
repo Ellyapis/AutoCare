@@ -126,6 +126,7 @@ class ExpenseFormFragment : Fragment(R.layout.fragment_expense_form) {
     private var removePhoto = false
     private var record: ExpenseEntity? = null
     private var date = LocalDate.now()
+    private var selectedCategory: String? = null
     private var binding: FragmentExpenseFormBinding? = null
 
     private val picker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -168,13 +169,26 @@ class ExpenseFormFragment : Fragment(R.layout.fragment_expense_form) {
             }
             record = old
             val categories = (expenseCategories.keys.filter { it != "FUEL" } + listOfNotNull(old?.category)).distinct()
-            b.expenseCategory.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item,
-                categories.map { expenseCategories[it]?.let { res -> getString(res) } ?: it })
-            b.expenseCategory.setSelection(savedInstanceState?.getInt("category")
-                ?: categories.indexOf(old?.category).coerceAtLeast(0))
+            val labels = categories.map { expenseCategories[it]?.let(::getString) ?: it }
+            selectedCategory = savedInstanceState?.getString("expenseCategoryKey")?.takeIf { it in categories }
+                ?: old?.category
+            fun renderName() {
+                val index = categories.indexOf(selectedCategory)
+                b.expenseNameOptions.setText(labels.getOrElse(index) { "" }, false)
+                b.customExpenseName.isVisible = selectedCategory == "OTHER"
+                b.expenseNameMenu.error = null
+            }
+            b.expenseNameOptions.setAdapter(ArrayAdapter(requireContext(),
+                android.R.layout.simple_list_item_1, labels))
+            b.expenseNameOptions.setOnItemClickListener { _, _, position, _ ->
+                selectedCategory = categories[position]
+                renderName()
+                if (selectedCategory == "OTHER") b.expenseTitle.requestFocus()
+            }
+            renderName()
             if (savedInstanceState == null && old != null) {
                 date = old.date
-                b.expenseTitle.setText(old.title)
+                if (old.category == "OTHER") b.expenseTitle.setText(old.title)
                 b.expenseAmount.setText(java.math.BigDecimal.valueOf(old.amountKopecks, 2).toPlainString().replace('.', ','))
                 b.expenseComment.setText(old.comment)
             }
@@ -190,7 +204,16 @@ class ExpenseFormFragment : Fragment(R.layout.fragment_expense_form) {
             }
             b.saveExpense.isEnabled = true
             b.saveExpense.setOnClickListener {
-                val title = b.expenseTitle.text.toString().trim()
+                val category = selectedCategory
+                if (category == null) {
+                    b.expenseNameMenu.error = getString(R.string.expense_choose_name)
+                    return@setOnClickListener
+                }
+                val title = when {
+                    category == "OTHER" -> b.expenseTitle.text.toString().trim()
+                    old != null && category == old.category -> old.title
+                    else -> labels[categories.indexOf(category)]
+                }
                 val amount = runCatching {
                     b.expenseAmount.text.toString().trim().replace(',', '.').toBigDecimal().movePointRight(2).longValueExact()
                 }.getOrNull()
@@ -205,7 +228,7 @@ class ExpenseFormFragment : Fragment(R.layout.fragment_expense_form) {
                 val expense = (old ?: ExpenseEntity(vehicleId = vehicleId, category = "", title = title,
                     amountKopecks = amount, date = date)).copy(
                     title = title, amountKopecks = amount, date = date,
-                    category = categories[b.expenseCategory.selectedItemPosition],
+                    category = category,
                     comment = b.expenseComment.text.toString().trim().ifEmpty { null },
                     imagePath = old?.imagePath?.takeUnless { removePhoto },
                 )
@@ -245,7 +268,7 @@ class ExpenseFormFragment : Fragment(R.layout.fragment_expense_form) {
         outState.putString("expenseDate", date.toString())
         outState.putString("receipt", photo?.toString())
         outState.putBoolean("removeReceipt", removePhoto)
-        binding?.expenseCategory?.selectedItemPosition?.takeIf { it >= 0 }?.let { outState.putInt("category", it) }
+        outState.putString("expenseCategoryKey", selectedCategory)
     }
 
     override fun onDestroyView() {

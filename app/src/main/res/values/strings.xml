@@ -182,4 +182,13 @@
     <string name="service_cancel_plan">Отменить запланированное ТО</string>
     <string name="service_cancel_plan_confirm">Удалить напоминание «%1$s»?</string>
     <string name="service_cancel_plan_error">Не удалось отменить ТО</string>
+    <string name="document_details_section">Реквизиты документа</string>
+    <string name="document_file_section">Вложение</string>
+    <string name="document_crop">Обрезать фото</string>
+    <string name="document_crop_hint">Перетащите точки на четыре угла документа.</string>
+    <string name="document_crop_apply">Применить</string>
+    <string name="document_select_date">Выбрать дату</string>
+    <string name="document_save_photo">Сохранить фото</string>
+    <string name="document_crop_staged">Фото обрезано. Сохраните новый документ.</string>
+    <string name="document_crop_saved">Обрезанное фото сохранено</string>
 </resources>

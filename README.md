@@ -27,7 +27,20 @@ Android-приложение для учёта расходов и обслуж�
 .\gradlew.bat :app:assembleDebug
 ```
 
-Результат сборки — `app/build/outputs/apk/debug/app-debug.apk`.
+Результат сборки — `app/build/outputs/apk/debug/app-debug.apk`. Универсальный APK поддерживает все архитектуры приложения. Нативные библиотеки сжаты внутри APK и распаковываются при установке.
+
+### APK для конкретного устройства
+
+Чтобы собрать APK отдельно для каждой архитектуры, выполните в терминале Android Studio:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+.\gradlew.bat :app:assembleDebug "-PsplitApks=true"
+```
+
+Файлы появятся в `app/build/outputs/apk/debug/`. Для телефона с архитектурой ARM64 выберите `app-arm64-v8a-debug.apk`, для эмулятора x86-64 — `app-x86_64-debug.apk`. Для устройств с другими архитектурами предусмотрены варианты `armeabi-v7a` и `x86`. Каждый APK содержит библиотеки распознавания только для своей архитектуры.
+
+Без параметра `-PsplitApks=true` команда собирает универсальный APK.
 
 ## Архитектура
 

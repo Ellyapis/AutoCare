@@ -3,7 +3,19 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val splitApks = providers.gradleProperty("splitApks")
+    .map { it.equals("true", ignoreCase = true) }
+    .orElse(false)
+
 android {
+    splits {
+        abi {
+            isEnable = splitApks.get()
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+        }
+    }
+
     namespace = "com.example.autocare"
     compileSdk {
         version = release(37)
@@ -17,6 +29,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    packaging {
+        jniLibs {
+            // Compress OCR binaries in the APK distributed for sideloading.
+            useLegacyPackaging = true
+        }
     }
 
     buildTypes {
